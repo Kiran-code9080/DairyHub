@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+
+    <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 2rem; color: var(--primary);">Your Orders</h2>
+        <a href="/customer/products" class="btn btn-secondary">Shop More</a>
+    </div>
+
+    <% if (orders && orders.length> 0) { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total Amount</th>
+                        <th>Delivery Details</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach(order=> { %>
+                        <tr>
+                            <td style="font-family: monospace; color: var(--text-muted);">#<%=
+                                    order._id.toString().slice(-6) %>
+                            </td>
+                            <td>
+                                <%= new Date(order.createdAt).toLocaleDateString() %>
+                            </td>
+                            <td>
+                                <ul style="list-style-type: none; padding: 0;">
+                                    <% order.products.forEach(p=> { %>
+                                        <li>
+                                            <%= p.quantity %>x <%= p.productId ? p.productId.name : 'Unknown Product' %>
+                                        </li>
+                                        <% }) %>
+                                </ul>
+                            </td>
+                            <td style="font-weight: 600;">₹<%= order.totalAmount.toFixed(2) %>
+                            </td>
+                            <td style="max-width: 200px;">
+                                <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+                                    <strong>Address:</strong>
+                                    <%= order.deliveryAddress || 'N/A' %>
+                                </div>
+                                <div style="font-size: 0.875rem; color: var(--text-muted);">
+                                    <strong>Payment:</strong>
+                                    <%= order.paymentMethod ? order.paymentMethod.toUpperCase() : 'N/A' %>
+                                        <% if (order.paymentMethod==='upi' && order.transactionId) { %>
+                                            <br><span style="font-size: 0.8rem; font-family: monospace;">TXN: <%=
+                                                    order.transactionId %></span>
+                                            <% } %>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-<%= order.status.toLowerCase() %>">
+                                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                                </span>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } else { %>
+            <div class="text-center"
+                style="background: white; border-radius: var(--radius); padding: 4rem 2rem; box-shadow: var(--shadow);">
+                <h3 style="color: var(--text-muted); margin-bottom: 1rem;">You don't have any orders yet.</h3>
+                <a href="/customer/products" class="btn btn-primary">Start Shopping</a>
+            </div>
+            <% } %>
+
+                <%- include('../partials/footer') %>

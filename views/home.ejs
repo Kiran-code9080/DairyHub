@@ -1,0 +1,73 @@
+<%- include('./partials/header', { title: 'Home - Milk & Ghee Platform' , user }) %>
+
+  <div class="home-container">
+    <section class="hero">
+      <h1>
+        <%= t('welcome_title') %> 🥛🧈
+      </h1>
+      <p>
+        <%= t('welcome_subtitle') %>
+      </p>
+    </section>
+
+    <section class="products">
+      <div class="flex justify-between items-center mb-2">
+        <h2>
+          <%= t('our_products') %>
+        </h2>
+        <form action="/" method="GET" class="flex gap-1" style="align-items: center;">
+          <input type="text" name="search" placeholder="<%= t('search_products_placeholder') %>"
+            value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" class="form-control"
+            style="width: 300px; margin: 0;">
+          <button type="submit" class="btn btn-secondary" style="margin: 0; padding: 0.6rem 1.2rem;">
+            <%= t('search_btn') %>
+          </button>
+        </form>
+      </div>
+      <div class="product-list">
+        <% if (products && products.length> 0) { %>
+          <% products.forEach(product=> {
+            const pName = product.name[language] || product.name.en;
+            const pDesc = (product.description && product.description[language]) ? product.description[language] :
+            (product.description ? product.description.en : '');
+            %>
+            <div class="product-card">
+              <div class="product-img-container">
+                <img src="<%= product.image || '/images/default-product.png' %>" alt="<%= pName %>" class="product-img">
+              </div>
+              <div class="product-info">
+                <h3>
+                  <%= pName %>
+                </h3>
+                <p class="product-desc">
+                  <%= pDesc %>
+                </p>
+                <div class="product-price">₹<%= product.price %>
+                </div>
+                <% if (user) { %>
+                  <form action="/customer/cart/add" method="POST" style="margin-top: auto;" class="flex gap-1 flex-col">
+                    <input type="hidden" name="productId" value="<%= product._id %>">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                      <%= t('add_to_cart') %>
+                    </button>
+                  </form>
+                  <% } else { %>
+                    <a href="/auth/login" class="btn btn-primary"
+                      style="width: 100%; text-align: center; margin-top: auto;">
+                      <%= t('login_to_buy') %>
+                    </a>
+                    <% } %>
+              </div>
+            </div>
+            <% }) %>
+              <% } else { %>
+                <p>
+                  <%= t('no_products_available') %>
+                </p>
+                <% } %>
+      </div>
+    </section>
+  </div>
+
+  <%- include('./partials/footer') %>

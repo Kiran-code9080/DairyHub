@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+
+  <div class="flex justify-between items-center mb-2">
+    <h2 style="font-size: 2rem; color: var(--primary);">Reseller Dashboard</h2>
+    <div>
+      <a href="/reseller/add-product" class="btn btn-primary">+ Add Product</a>
+    </div>
+  </div>
+
+  <div class="dash-cards">
+    <div class="dash-card">
+      <h3>Total Products</h3>
+      <div class="number">
+        <%= totalProducts %>
+      </div>
+    </div>
+    <div class="dash-card">
+      <h3>Total Sales</h3>
+      <div class="number">
+        <%= totalSales %>
+      </div>
+    </div>
+    <div class="dash-card">
+      <h3>Pending Orders</h3>
+      <div class="number" style="color: var(--accent);">
+        <%= pendingOrders %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center mt-2 mb-1">
+    <h3 style="font-size: 1.5rem;">Recent Milk Entries</h3>
+    <a href="/reseller/milk-entries" class="btn btn-secondary">View All</a>
+  </div>
+
+  <% if (milkEntries && milkEntries.length> 0) { %>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Quantity (L)</th>
+            <th>Fat %</th>
+            <th>Amount Earned</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% milkEntries.slice(0, 5).forEach(entry=> { %>
+            <tr>
+              <td>
+                <%= new Date(entry.date).toLocaleDateString() %>
+              </td>
+              <td style="font-weight: 600;">
+                <%= entry.quantity %> L
+              </td>
+              <td>
+                <%= entry.fat %>%
+              </td>
+              <td style="color: var(--success); font-weight: 600;">₹<%= entry.amount.toFixed(2) %>
+              </td>
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+      <div class="text-center" style="background: white; border-radius: var(--radius); padding: 2rem;">
+        <p style="color: var(--text-muted);">No recent milk entries.</p>
+      </div>
+      <% } %>
+
+        <%- include('../partials/footer') %>

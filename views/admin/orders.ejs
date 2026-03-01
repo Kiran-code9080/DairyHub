@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+
+    <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 2rem; color: var(--primary);">Manage Orders</h2>
+    </div>
+
+    <% if (orders && orders.length> 0) { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Info</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach(order=> { %>
+                        <tr>
+                            <td style="font-family: monospace; color: var(--text-muted);">#<%=
+                                    order._id.toString().slice(-6) %>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;">
+                                    <%= order.customerId ? order.customerId.name : 'Unknown User' %>
+                                </div>
+                                <div style="font-size: 0.875rem; color: var(--text-muted);">
+                                    <%= order.customerId ? order.customerId.email : '' %>
+                                </div>
+                            </td>
+                            <td>
+                                <%= order.products.length %> item(s)
+                            </td>
+                            <td style="font-weight: 600;">₹<%= order.totalAmount.toFixed(2) %>
+                            </td>
+                            <td>
+                                <span class="badge badge-<%= order.status.toLowerCase() %>">
+                                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                                </span>
+                            </td>
+                            <td>
+                                <form action="/admin/orders/<%= order._id %>/status" method="POST" class="flex gap-1"
+                                    style="margin: 0; box-shadow: none; padding: 0; background: none;">
+                                    <select name="status" class="form-control" style="padding: 0.5rem; width: auto;">
+                                        <option value="pending" <%=order.status==='pending' ? 'selected' : '' %>>Pending
+                                        </option>
+                                        <option value="processing" <%=order.status==='processing' ? 'selected' : '' %>
+                                            >Processing</option>
+                                        <option value="shipped" <%=order.status==='shipped' ? 'selected' : '' %>>Shipped
+                                        </option>
+                                        <option value="delivered" <%=order.status==='delivered' ? 'selected' : '' %>
+                                            >Delivered</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-secondary"
+                                        style="padding: 0.5rem 1rem;">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } else { %>
+            <div class="text-center"
+                style="background: white; border-radius: var(--radius); padding: 4rem 2rem; box-shadow: var(--shadow);">
+                <h3 style="color: var(--text-muted);">No orders found.</h3>
+            </div>
+            <% } %>
+
+                <%- include('../partials/footer') %>

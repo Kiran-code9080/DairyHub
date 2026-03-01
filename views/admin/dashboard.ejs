@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Admin Dashboard', user }) %>
+
+<div class="dashboard">
+  <h2>Welcome, <%= user.name %> (Admin)</h2>
+  <div class="dashboard-links">
+    <a href="/admin/products" class="card">Manage Products</a>
+    <a href="/orders/manage" class="card">Manage Orders</a>
+    <a href="/admin/users" class="card">Manage Users</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

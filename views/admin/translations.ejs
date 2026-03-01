@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+    <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 2rem; color: var(--primary);">Translation Management</h2>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Key</th>
+                    <% langs.forEach(l=> { %>
+                        <th>
+                            <%= l.toUpperCase() %>
+                        </th>
+                        <% }) %>
+                            <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% keys.forEach(key=> { %>
+                    <tr style="border-bottom: 2px solid var(--border);">
+                        <td colspan="<%= langs.length + 2 %>" style="padding: 0;">
+                            <div
+                                style="background: var(--bg); padding: 0.5rem 1rem; font-weight: bold; color: var(--text-muted); text-transform: monospace;">
+                                Key: <%= key %>
+                            </div>
+                        </td>
+                    </tr>
+                    <% langs.forEach(l=> { %>
+                        <tr>
+                            <td style="color: var(--text-muted); font-size: 0.875rem; text-align: right; width: 80px;">
+                                <%= l.toUpperCase() %>
+                            </td>
+                            <td colspan="<%= langs.length %>">
+                                <form action="/admin/translations" method="POST" class="flex gap-1 items-center"
+                                    style="margin: 0; padding: 0; box-shadow: none; background: transparent;">
+                                    <input type="hidden" name="lang" value="<%= l %>">
+                                    <input type="hidden" name="key" value="<%= key %>">
+                                    <input type="text" name="value" class="form-control"
+                                        value="<%= translations[l][key] || '' %>" style="flex: 1;">
+                                    <button type="submit" class="btn btn-primary"
+                                        style="padding: 0.5rem 1rem; font-size: 0.875rem;">Save <%= l.toUpperCase() %>
+                                            </button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <%- include('../partials/footer') %>

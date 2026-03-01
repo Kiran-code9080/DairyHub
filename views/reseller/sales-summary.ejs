@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<div class="container mt-4">
+    <h2>Sales Summary</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Total Orders</th>
+                <th>Total Sales (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% sales.forEach(sale => { %>
+                <tr>
+                    <td><%= sale.month %></td>
+                    <td><%= sale.totalOrders %></td>
+                    <td>₹<%= sale.totalSales %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+<%- include('../partials/footer') %>

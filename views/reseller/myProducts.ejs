@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+    <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 2rem; color: var(--primary);">My Products</h2>
+        <a href="/reseller/add-product" class="btn btn-primary">+ Add New Product</a>
+    </div>
+
+    <% if (products && products.length> 0) { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% products.forEach(product=> {
+                        const pName = product.name[language] || product.name.en;
+                        %>
+                        <tr>
+                            <td>
+                                <img src="<%= product.image || '/images/default-product.png' %>" alt="<%= pName %>"
+                                    style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                            </td>
+                            <td style="font-weight: 600;">
+                                <%= pName %>
+                            </td>
+                            <td>₹<%= product.price.toFixed(2) %>
+                            </td>
+                            <td>
+                                <%= product.stock %> units
+                            </td>
+                            <td>
+                                <div class="flex gap-1 items-center">
+                                    <form action="/reseller/delete-product/<%= product._id %>" method="POST"
+                                        style="margin: 0; background: none; padding: 0; box-shadow: none;">
+                                        <button type="submit" class="btn btn-danger"
+                                            style="padding: 0.25rem 0.5rem; font-size: 0.875rem;"
+                                            onclick="return confirm('Are you sure you want to delete this product?');">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } else { %>
+            <div class="text-center"
+                style="background: white; border-radius: var(--radius); padding: 4rem 2rem; box-shadow: var(--shadow);">
+                <h3 style="color: var(--text-muted); margin-bottom: 1rem;">You haven't added any products yet.</h3>
+                <a href="/reseller/add-product" class="btn btn-primary">Add Your First Product</a>
+            </div>
+            <% } %>
+
+                <%- include('../partials/footer') %>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= typeof title !=='undefined' ? title + ' - ' : '' %>Milk & Ghee Platform
+  </title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="navbar">
+      <div class="nav-brand">
+        <a href="/">
+          🥛 Milk <span>& Ghee</span>
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="/">
+          <%= t('home') %>
+        </a>
+
+        <% if (!user) { %>
+          <a href="/customer/products">
+            <%= t('shop') %>
+          </a>
+          <a href="/auth/login" class="btn btn-secondary">
+            <%= t('login') %>
+          </a>
+          <a href="/auth/register" class="btn btn-primary">
+            <%= t('register') %>
+          </a>
+          <% } else { %>
+            <% if (user.role==='customer' ) { %>
+              <a href="/customer/products">
+                <%= t('shop') %>
+              </a>
+              <a href="/customer/cart">
+                <%= t('cart') %>
+              </a>
+              <a href="/customer/orders">
+                <%= t('my_orders') %>
+              </a>
+              <% } else if (user.role==='reseller' ) { %>
+                <a href="/reseller/dashboard">
+                  <%= t('dashboard') %>
+                </a>
+                <a href="/reseller/my-products">
+                  <%= t('products') %>
+                </a>
+                <a href="/reseller/milk-entries">
+                  <%= t('milk_entries') %>
+                </a>
+                <% } else if (user.role==='admin' ) { %>
+                  <a href="/admin/orders">
+                    <%= t('orders') %>
+                  </a>
+                  <a href="/admin/inventory">
+                    <%= t('inventory') %>
+                  </a>
+                  <a href="/admin/users">
+                    <%= t('users') %>
+                  </a>
+                  <a href="/admin/translations">Translations</a>
+                  <% } %>
+                    <a href="/auth/logout" class="btn btn-danger">
+                      <%= t('logout') %>
+                    </a>
+                    <% } %>
+
+                      <!-- Language Dropdown -->
+                      <div class="lang-dropdown">
+                        <div class="lang-dropdown-btn">
+                          <% const flagMap={ en: '🇬🇧 EN' , ta: '🇮🇳 TA' , hi: '🇮🇳 HI' , kn: '🇮🇳 KN' }; %>
+                            <%= flagMap[language] || '🇬🇧 EN' %> ▼
+                        </div>
+                        <div class="lang-dropdown-content">
+                          <a href="/change-language/en">🇬🇧 English</a>
+                          <a href="/change-language/ta">🇮🇳 தமிழ்</a>
+                          <a href="/change-language/hi">🇮🇳 हिन्दी</a>
+                          <a href="/change-language/kn">🇮🇳 ಕನ್ನಡ</a>
+                        </div>
+                      </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="flash-container">
+    <% if (success && success.length> 0) { %>
+      <div class="alert alert-success">
+        <%= success %>
+      </div>
+      <% } %>
+        <% if (error && error.length> 0) { %>
+          <div class="alert alert-error">
+            <%= error %>
+          </div>
+          <% } %>
+  </div>
+
+  <main>

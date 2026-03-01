@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div class="container mt-4">
+    <h2>Manage Users</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(user => { %>
+                <tr>
+                    <td><%= user.name %></td>
+                    <td><%= user.email %></td>
+                    <td><%= user.role %></td>
+                    <td>
+                        <a href="/admin/edit-user/<%= user._id %>" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="/admin/delete-user/<%= user._id %>" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+<%- include('../partials/footer') %>

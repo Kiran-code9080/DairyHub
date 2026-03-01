@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+    <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 2rem; color: var(--primary);">Manage Users</h2>
+    </div>
+
+    <% if (users && users.length> 0) { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach(u=> { %>
+                        <tr>
+                            <td style="font-weight: 600;">
+                                <%= u.name %>
+                            </td>
+                            <td>
+                                <%= u.email %>
+                            </td>
+                            <td>
+                                <span
+                                    class="badge badge-<%= u.role === 'admin' ? 'shipped' : (u.role === 'reseller' ? 'pending' : 'processing') %>">
+                                    <%= u.role.toUpperCase() %>
+                                </span>
+                            </td>
+                            <td>
+                                <%= new Date(u.createdAt).toLocaleDateString() %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } else { %>
+            <div class="text-center"
+                style="background: white; border-radius: var(--radius); padding: 4rem 2rem; box-shadow: var(--shadow);">
+                <h3 style="color: var(--text-muted);">No users found.</h3>
+            </div>
+            <% } %>
+
+                <%- include('../partials/footer') %>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="error-page">
+    <h1>500</h1>
+    <p>Something went wrong on our end.</p>
+    <% if (error) { %>
+      <pre><%= error.message %></pre>
+    <% } %>
+    <a href="/" class="btn btn-primary">Go Home</a>
+  </div>
+</body>
+</html>
